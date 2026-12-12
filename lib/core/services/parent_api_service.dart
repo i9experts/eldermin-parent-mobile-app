@@ -115,6 +115,10 @@ class ParentApiService {
   Future<void> submitHomework(String studentId, String assignmentId, {required String textResponse}) =>
       _post(ApiConstants.submitHomework(studentId, assignmentId), data: {'textResponse': textResponse});
 
+  // ── Syllabus coverage (published syllabi + what's been covered) ──
+  Future<List<dynamic>> getSyllabus(String studentId) async =>
+      await _get(ApiConstants.syllabus(studentId)) as List<dynamic>;
+
   // ── LMS: courses + quizzes ──────────────────────────────────
   Future<List<dynamic>> getCourses(String studentId) async =>
       await _get(ApiConstants.courses(studentId)) as List<dynamic>;

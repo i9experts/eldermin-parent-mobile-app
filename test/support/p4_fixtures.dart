@@ -25,6 +25,66 @@ List<dynamic> diaryRows() => [
       },
     ];
 
+/// Two published syllabi: Mathematics part covered (a topic with sub-topics, page numbers), Urdu behind with nothing yet.
+List<dynamic> syllabusRows() => [
+      {
+        'syllabusId': 'syl1',
+        'subjectName': 'Mathematics',
+        'teacherName': 'Ms Sara Ahmed',
+        'term': 'Term 2',
+        'totalTopics': 5,
+        'coveredTopics': 2,
+        'coveragePct': 40,
+        'trackStatus': 'on_track',
+        'lastCoveredAt': '2026-12-10T05:00:00.000Z',
+        'units': [
+          {
+            'unitNo': 1,
+            'unitName': 'Numbers',
+            'totalTopics': 4,
+            'coveredTopics': 2,
+            'topics': [
+              {'topicNo': 1, 'topicName': 'Counting 1-10', 'pageFrom': 4, 'pageTo': 9, 'isCovered': true, 'coveredDate': '2026-11-03T05:00:00.000Z', 'subTopics': []},
+              {
+                'topicNo': 2,
+                'topicName': 'Counting 11-50',
+                'pageFrom': null,
+                'pageTo': null,
+                'isCovered': false,
+                'coveredDate': null,
+                'subTopics': [
+                  {'subTopicNo': 1, 'subTopicName': 'Numbers 11-20', 'isCovered': true, 'coveredDate': '2026-12-10T05:00:00.000Z'},
+                  {'subTopicNo': 2, 'subTopicName': 'Numbers 21-50', 'isCovered': false, 'coveredDate': null},
+                ],
+              },
+              {'topicNo': 3, 'topicName': 'Before and after', 'pageFrom': null, 'pageTo': null, 'isCovered': false, 'coveredDate': null, 'subTopics': []},
+            ],
+          },
+          {
+            'unitNo': 2,
+            'unitName': 'Shapes',
+            'totalTopics': 1,
+            'coveredTopics': 0,
+            'topics': [
+              {'topicNo': 1, 'topicName': 'Circle and square', 'pageFrom': null, 'pageTo': null, 'isCovered': false, 'coveredDate': null, 'subTopics': []},
+            ],
+          },
+        ],
+      },
+      {
+        'syllabusId': 'syl2',
+        'subjectName': 'Urdu',
+        'teacherName': null,
+        'term': null,
+        'totalTopics': 6,
+        'coveredTopics': 0,
+        'coveragePct': 0,
+        'trackStatus': 'behind',
+        'lastCoveredAt': null,
+        'units': <dynamic>[],
+      },
+    ];
+
 List<dynamic> courseRows() => [
       {
         'syllabusId': 'sy1',
@@ -170,6 +230,7 @@ FutureOr<dynamic> Function(String, String) p4Api({Completer<dynamic>? hold, bool
   return (method, url) {
     if (hold != null || empty) return base(method, url);
     if (url.endsWith('/class-diary')) return diaryRows();
+    if (url.endsWith('/syllabus')) return syllabusRows();
     if (url.endsWith('/courses')) return courseRows();
     if (url.endsWith('/quizzes/start')) return quizStartBody();
     if (url.endsWith('/quizzes')) return quizRows();

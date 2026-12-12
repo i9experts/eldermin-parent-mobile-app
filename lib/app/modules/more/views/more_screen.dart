@@ -19,7 +19,7 @@ class MoreScreen extends StatelessWidget {
 
   /// Section title -> the services in it (titles as in the list below).
   static const _groups = <(String, List<String>)>[
-    ('Learning', ['Class diary', 'My courses', 'Online quizzes', 'Learning resources', 'Library', 'Datesheet', 'Term Report Card']),
+    ('Learning', ['Class diary', 'Syllabus', 'My courses', 'Online quizzes', 'Learning resources', 'Library', 'Datesheet', 'Term Report Card']),
     // Early Years: its tile is added at the end of 'My child' while the selected child is eligible (see `showEarlyYears` in build).
     ('My child', ['Behaviour & Tarbiyah', "Qur'an progress", 'Student profile', 'Medical', 'Academic documents', 'Home tasks']),
     ('School & family', ['Consent', 'My leaves', 'Parent-teacher meetings', 'Circulars', 'Inbox', 'Feedback']),
@@ -37,6 +37,11 @@ class MoreScreen extends StatelessWidget {
         const Icon(Icons.auto_stories_outlined, color: EmColors.primary),
         'Class diary',
         () => Get.toNamed(Routes.diary)
+      ),
+      (
+        const Icon(Icons.fact_check_outlined, color: EmColors.primary),
+        'Syllabus',
+        () => Get.toNamed(Routes.syllabus)
       ),
       (
         const Icon(Icons.school_outlined, color: EmColors.primary),
