@@ -23,6 +23,8 @@ import '../modules/homework/bindings/homework_binding.dart';
 import '../modules/homework/views/homework_screen.dart';
 import '../modules/leaves/bindings/leaves_binding.dart';
 import '../modules/leaves/views/leaves_screen.dart';
+import '../modules/syllabus/bindings/syllabus_binding.dart';
+import '../modules/syllabus/views/syllabus_screen.dart';
 import '../modules/courses/bindings/courses_binding.dart';
 import '../modules/courses/views/courses_screen.dart';
 import '../modules/quizzes/bindings/quizzes_binding.dart';
@@ -145,6 +147,10 @@ class AppPages {
         name: Routes.documents,
         page: () => const DocumentsScreen(),
         binding: DocumentsBinding()),
+    GetPage(
+        name: Routes.syllabus,
+        page: () => const SyllabusScreen(),
+        binding: SyllabusBinding()),
     GetPage(
         name: Routes.courses,
         page: () => const CoursesScreen(),

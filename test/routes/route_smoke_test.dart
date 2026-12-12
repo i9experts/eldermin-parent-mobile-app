@@ -29,6 +29,7 @@ final routes = <String, Object?>{
   Routes.profile: null,
   Routes.medical: null,
   Routes.documents: null,
+  Routes.syllabus: null,
   Routes.courses: null,
   Routes.quizzes: null,
   Routes.quizAttempt: {'assessmentId': 'a1', 'subject': 'Maths', 'title': 'Fractions'},
@@ -51,10 +52,10 @@ void main() {
   setUpAll(loadAuthFonts);
   tearDown(Get.reset);
 
-  test('the smoke test covers every named route (33)', () {
+  test('the smoke test covers every named route (34)', () {
     final registered = AppPages.pages.map((p) => p.name).toSet();
     expect(routes.keys.toSet(), registered);
-    expect(routes.length, 33);
+    expect(routes.length, 34);
   });
 
   for (final entry in routes.entries) {

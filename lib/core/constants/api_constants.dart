@@ -34,6 +34,7 @@ class ApiConstants {
   static String learningResources(String id) => '$parentPortal/students/$id/learning-resources';
   static String submitHomework(String id, String assignmentId) =>
       '$parentPortal/students/$id/homework/$assignmentId/submit';
+  static String syllabus(String id) => '$parentPortal/students/$id/syllabus';
   static String courses(String id) => '$parentPortal/students/$id/courses';
   static String lessonProgress(String id) => '$parentPortal/students/$id/lessons/progress';
   static String quizzes(String id) => '$parentPortal/students/$id/quizzes';

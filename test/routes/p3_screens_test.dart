@@ -168,6 +168,7 @@ void main() {
       expect(find.byKey(const Key('more_child_card')), findsOneWidget);
       const destinations = {
         'Class diary': Routes.diary,
+        'Syllabus': Routes.syllabus,
         'My courses': Routes.courses,
         'Online quizzes': Routes.quizzes,
         'Learning resources': Routes.learningResources,

@@ -21,6 +21,7 @@ abstract class Routes {
   static const profile = '/profile';
   static const medical = '/medical';
   static const documents = '/documents';
+  static const syllabus = '/syllabus';
   static const courses = '/courses';
   static const quizzes = '/quizzes';
   static const quizAttempt = '/quiz-attempt';

@@ -19,6 +19,7 @@ const _notificationIcons = {
   'message': Icons.chat_bubble_outline_rounded,
   'ptm': Icons.groups_outlined,
   'leave_status': Icons.event_note_outlined,
+  'syllabus': Icons.fact_check_outlined,
 };
 
 /// Where a notification type's detail lives in the app.
@@ -31,6 +32,7 @@ const _notificationRoutes = {
   'diary': Routes.diary,
   'behaviour': Routes.tarbiyah,
   'ptm': Routes.ptm,
+  'syllabus': Routes.syllabus,
 };
 
 class NotificationsScreen extends GetView<NotificationsController> {

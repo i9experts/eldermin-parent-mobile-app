@@ -26,6 +26,7 @@ import '../support/route_harness.dart';
 /// lock copy, the quiz attempt, and the CustomButton / CustomTextField wrappers.
 final screens = <String, (String, Object?)>{
   'diary': (Routes.diary, null),
+  'syllabus': (Routes.syllabus, null),
   'courses': (Routes.courses, null),
   'quizzes': (Routes.quizzes, null),
   'quiz attempt': (Routes.quizAttempt, {'assessmentId': 'a1', 'subject': 'Mathematics', 'title': 'Fractions quiz'}),
@@ -357,7 +358,7 @@ void main() {
     }
   });
 
-  group('More: the 22 services in sections', () {
+  group('More: the 23 services in sections', () {
     testWidgets('same tiles and destinations, grouped; the Early Years spot is only a comment', (t) async {
       setUpRouteDeps(p4Api());
       await pumpApp(t, home: const Scaffold(body: MoreScreen()));
@@ -368,15 +369,15 @@ void main() {
         await t.scrollUntilVisible(find.text(h), 300, scrollable: list);
         expect(find.text(h), findsOneWidget, reason: h);
       }
-      // 22 services in the four groups, none lost, none added
-      final services = ['Class diary', 'My courses', 'Online quizzes', 'Learning resources', 'Library', 'Datesheet', 'Behaviour & Tarbiyah', 'Student profile', 'Medical', 'Academic documents', 'Home tasks', 'Consent', 'My leaves', 'Parent-teacher meetings', 'Circulars', 'Inbox', 'Feedback', 'Switch user', 'Privacy policy', 'About us', 'Help', 'Logout'];
-      expect(services.length, 22);
+      // 23 services in the four groups, none lost, none added (Syllabus joined Learning)
+      final services = ['Class diary', 'Syllabus', 'My courses', 'Online quizzes', 'Learning resources', 'Library', 'Datesheet', 'Behaviour & Tarbiyah', 'Student profile', 'Medical', 'Academic documents', 'Home tasks', 'Consent', 'My leaves', 'Parent-teacher meetings', 'Circulars', 'Inbox', 'Feedback', 'Switch user', 'Privacy policy', 'About us', 'Help', 'Logout'];
+      expect(services.length, 23);
       var seen = 0;
       for (final s in services) {
         await t.scrollUntilVisible(find.byKey(Key('service_$s')), 300, scrollable: list);
         seen++;
       }
-      expect(seen, 22);
+      expect(seen, 23);
       expect(find.byKey(const Key('service_Early Years')), findsNothing);
       // order inside a group is the old order
       await t.scrollUntilVisible(find.byKey(const Key('service_Class diary')), -300, scrollable: list);
