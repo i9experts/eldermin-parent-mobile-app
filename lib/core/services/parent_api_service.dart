@@ -284,12 +284,21 @@ class ParentApiService {
   // ── Messages ────────────────────────────────────────────────
   Future<List<dynamic>> getThreads() async => await _get(ApiConstants.threads) as List<dynamic>;
 
+  /// Teachers the parent may message about this child (class teacher first). The server derives the staff and student names.
+  Future<List<dynamic>> getMessageableTeachers(String studentId) async =>
+      await _get(ApiConstants.messageableTeachers(studentId)) as List<dynamic>;
+
   Future<Map<String, dynamic>> createThread({
-    required String subject, String? studentId, String? studentName,
-    required String staffId, required String staffName, required String firstMessage,
-  }) async => _asMap(await _post(ApiConstants.threads, data: {
-        'subject': subject, if (studentId != null) 'studentId': studentId, if (studentName != null) 'studentName': studentName,
-        'staffId': staffId, 'staffName': staffName, 'firstMessage': firstMessage,
+    required String studentId,
+    required String staffId,
+    required String subject,
+    required String firstMessage,
+  }) async =>
+      _asMap(await _post(ApiConstants.threads, data: {
+        'studentId': studentId,
+        'staffId': staffId,
+        'subject': subject,
+        'firstMessage': firstMessage,
       }));
 
   Future<List<dynamic>> getThreadMessages(String threadId) async =>
@@ -298,15 +307,28 @@ class ParentApiService {
   Future<void> sendMessage(String threadId, String body) =>
       _post(ApiConstants.threadMessages(threadId), data: {'body': body});
 
-  // ── Feedback (reuses the real Complaints module) ────────────
-  Future<void> submitFeedback({
+  // ── Complaints & feedback ───────────────────────────────────
+  /// `{ items, page, limit, total, hasMore }`.
+  Future<Map<String, dynamic>> getMyComplaints({int page = 1, int limit = 20}) async =>
+      _asMap(await _get(ApiConstants.myComplaints, query: {'page': page, 'limit': limit}));
+
+  Future<Map<String, dynamic>> getMyComplaint(String id) async => _asMap(await _get(ApiConstants.myComplaint(id)));
+
+  /// This school's active categories: `[{ _id, caseGroup, name, description }]`.
+  Future<List<dynamic>> getComplaintCaseTypes() async => await _get(ApiConstants.complaintCaseTypes) as List<dynamic>;
+
+  /// Files a complaint. With a [caseTypeId] the server takes group, type and SLA from the category; without one it is general
+  /// feedback with a 168 h SLA. Requester identity and priority are derived server-side and never sent.
+  Future<Map<String, dynamic>> submitComplaint({
     required String title,
     required String description,
-    required String raisedByName,
-    String priority = 'medium',
-  }) =>
-      _post(ApiConstants.complaints, data: {
-        'title': title, 'description': description, 'raisedByName': raisedByName, 'priority': priority,
-        'caseGroup': 'Feedback', 'caseType': 'General Feedback', 'raisedByType': 'parent', 'slaHours': 168,
-      });
+    String? caseTypeId,
+    String? studentId,
+  }) async =>
+      _asMap(await _post(ApiConstants.complaints, data: {
+        'title': title,
+        'description': description,
+        if (caseTypeId != null) 'caseTypeId': caseTypeId else 'slaHours': 168,
+        if (studentId != null) 'studentId': studentId,
+      }));
 }

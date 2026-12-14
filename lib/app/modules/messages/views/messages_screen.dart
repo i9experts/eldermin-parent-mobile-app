@@ -39,11 +39,24 @@ class MessagesScreen extends StatelessWidget {
       return TabStateList(
         state: state,
         onRefresh: controller.fetch,
-        header: const [
-          TabHeading(title: 'Messages', caption: 'School conversations in one place'),
+        header: [
+          const TabHeading(title: 'Messages', caption: 'School conversations in one place'),
           Padding(
-            padding: EdgeInsetsDirectional.only(bottom: EmSpacing.s12),
-            child: Align(alignment: AlignmentDirectional.centerStart, child: EmChip.status(label: 'All messages', tone: EmTone.info)),
+            padding: const EdgeInsetsDirectional.only(bottom: EmSpacing.s12),
+            // a Wrap, not a Row: at large text scale on a narrow phone the button drops under the chip instead of overflowing
+            child: Wrap(spacing: EmSpacing.s12, runSpacing: EmSpacing.s8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              const EmChip.status(label: 'All messages', tone: EmTone.info),
+              // shown in every state (empty, loading, error, list) so a parent can always start a conversation
+              EmSecondaryButton(
+                key: const Key('new_message'),
+                label: 'New message',
+                icon: Icons.edit_outlined,
+                onPressed: () async {
+                  await Get.toNamed(Routes.composeMessage);
+                  controller.fetch();
+                },
+              ),
+            ]),
           ),
         ],
         skeleton: const [

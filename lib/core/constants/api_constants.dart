@@ -66,6 +66,7 @@ class ApiConstants {
   static String studentLeaves(String id) => '$parentPortal/students/$id/leaves';
   static String ptmHistory(String id) => '$parentPortal/students/$id/ptm';
   static String ptmTeachers(String id) => '$parentPortal/students/$id/ptm/teachers';
+  static String messageableTeachers(String id) => '$parentPortal/students/$id/messageable-teachers';
   static String ptmCancel(String id, String meetingId) => '$parentPortal/students/$id/ptm/$meetingId/cancel';
   static String homeTasks(String id) => '$parentPortal/students/$id/home-tasks';
   static String completeHomeTask(String id, String taskId) =>
@@ -85,6 +86,9 @@ class ApiConstants {
   static const String threads = '$parentPortal/threads';
   static String threadMessages(String threadId) => '$parentPortal/threads/$threadId/messages';
 
-  // ── Feedback (reuses the real Complaints module) ─────────────
+  // ── Complaints & feedback (the school's Complaints module) ──
   static const String complaints = '$apiPrefix/complaints';
+  static const String myComplaints = '$apiPrefix/complaints/mine';
+  static const String complaintCaseTypes = '$apiPrefix/complaints/mine/case-types';
+  static String myComplaint(String id) => '$apiPrefix/complaints/mine/$id';
 }

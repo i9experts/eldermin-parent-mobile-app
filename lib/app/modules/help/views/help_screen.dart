@@ -84,7 +84,7 @@ class HelpScreen extends StatelessWidget {
             iconColor: EmColors.success,
             title: 'Send feedback',
             subtitle: 'Report a problem or suggest an improvement.',
-            onTap: () => Get.toNamed(Routes.feedback),
+            onTap: () => Get.toNamed(Routes.newComplaint),
           ),
           const SizedBox(height: EmSpacing.s12),
         ],

@@ -30,7 +30,10 @@ abstract class Routes {
   static const datesheet = '/datesheet';
   static const termReportCard = '/term-report-card';
   static const ptm = '/ptm';
-  static const feedback = '/feedback';
+  static const composeMessage = '/compose-message';
+  static const complaints = '/complaints';
+  static const complaintDetail = '/complaints/detail';
+  static const newComplaint = '/complaints/new';
   static const messageThread = '/message-thread';
   static const aboutUs = '/about-us';
   static const help = '/help';

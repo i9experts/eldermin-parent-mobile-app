@@ -14,8 +14,12 @@ import '../modules/documents/bindings/documents_binding.dart';
 import '../modules/documents/views/documents_screen.dart';
 import '../modules/dues/bindings/dues_binding.dart';
 import '../modules/dues/views/dues_screen.dart';
-import '../modules/feedback/bindings/feedback_binding.dart';
-import '../modules/feedback/views/feedback_screen.dart';
+import '../modules/complaints/bindings/complaints_bindings.dart';
+import '../modules/complaints/views/complaint_detail_screen.dart';
+import '../modules/complaints/views/complaints_screen.dart';
+import '../modules/complaints/views/new_complaint_screen.dart';
+import '../modules/compose_message/bindings/compose_message_binding.dart';
+import '../modules/compose_message/views/compose_message_screen.dart';
 import '../modules/home_tasks/bindings/home_tasks_binding.dart';
 import '../modules/home_tasks/views/home_tasks_screen.dart';
 import '../modules/help/views/help_screen.dart';
@@ -182,9 +186,21 @@ class AppPages {
     GetPage(
         name: Routes.ptm, page: () => const PtmScreen(), binding: PtmBinding()),
     GetPage(
-        name: Routes.feedback,
-        page: () => const FeedbackScreen(),
-        binding: FeedbackBinding()),
+        name: Routes.complaints,
+        page: () => const ComplaintsScreen(),
+        binding: ComplaintsBinding()),
+    GetPage(
+        name: Routes.complaintDetail,
+        page: () => const ComplaintDetailScreen(),
+        binding: ComplaintDetailBinding()),
+    GetPage(
+        name: Routes.newComplaint,
+        page: () => const NewComplaintScreen(),
+        binding: NewComplaintBinding()),
+    GetPage(
+        name: Routes.composeMessage,
+        page: () => const ComposeMessageScreen(),
+        binding: ComposeMessageBinding()),
     GetPage(
         name: Routes.messageThread,
         page: () => const MessageThreadScreen(),

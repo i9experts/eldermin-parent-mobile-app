@@ -22,7 +22,7 @@ class MoreScreen extends StatelessWidget {
     ('Learning', ['Class diary', 'Syllabus', 'My courses', 'Online quizzes', 'Learning resources', 'Library', 'Datesheet', 'Term Report Card']),
     // Early Years: its tile is added at the end of 'My child' while the selected child is eligible (see `showEarlyYears` in build).
     ('My child', ['Behaviour & Tarbiyah', "Qur'an progress", 'Student profile', 'Medical', 'Academic documents', 'Home tasks']),
-    ('School & family', ['Consent', 'My leaves', 'Parent-teacher meetings', 'Circulars', 'Inbox', 'Feedback']),
+    ('School & family', ['Consent', 'My leaves', 'Parent-teacher meetings', 'Circulars', 'Inbox', 'Complaints & feedback']),
     ('Account', ['Switch user', 'Privacy policy', 'About us', 'Help', 'Logout']),
   ];
 
@@ -130,8 +130,8 @@ class MoreScreen extends StatelessWidget {
       ),
       (
         const SvgIcon(assetName: AppIcons.messageSendIcon, size: 22, color: EmColors.primary),
-        'Feedback',
-        () => Get.toNamed(Routes.feedback)
+        'Complaints & feedback',
+        () => Get.toNamed(Routes.complaints)
       ),
       (
         const Icon(Icons.switch_account_outlined, color: EmColors.primary),

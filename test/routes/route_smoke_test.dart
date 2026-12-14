@@ -37,7 +37,10 @@ final routes = <String, Object?>{
   Routes.learningResources: null,
   Routes.datesheet: null,
   Routes.ptm: null,
-  Routes.feedback: null,
+  Routes.complaints: null,
+  Routes.complaintDetail: {'id': 'c2'},
+  Routes.newComplaint: null,
+  Routes.composeMessage: null,
   Routes.messageThread: {'threadId': 't1', 'subject': 'Homework', 'staffName': 'Ms Sara', 'studentName': 'Ayesha Khan'},
   Routes.aboutUs: null,
   Routes.help: null,
@@ -52,10 +55,10 @@ void main() {
   setUpAll(loadAuthFonts);
   tearDown(Get.reset);
 
-  test('the smoke test covers every named route (34)', () {
+  test('the smoke test covers every named route (37)', () {
     final registered = AppPages.pages.map((p) => p.name).toSet();
     expect(routes.keys.toSet(), registered);
-    expect(routes.length, 34);
+    expect(routes.length, 37);
   });
 
   for (final entry in routes.entries) {

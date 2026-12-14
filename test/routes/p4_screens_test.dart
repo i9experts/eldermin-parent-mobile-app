@@ -39,7 +39,10 @@ final screens = <String, (String, Object?)>{
   'consent': (Routes.consent, null),
   'medical': (Routes.medical, null),
   'documents': (Routes.documents, null),
-  'feedback': (Routes.feedback, null),
+  'complaints': (Routes.complaints, null),
+  'complaint_detail': (Routes.complaintDetail, {'id': 'c2'}),
+  'new_complaint': (Routes.newComplaint, null),
+  'compose_message': (Routes.composeMessage, null),
   'about': (Routes.aboutUs, null),
   'help': (Routes.help, null),
   'privacy': (Routes.privacyPolicy, null),
@@ -370,7 +373,7 @@ void main() {
         expect(find.text(h), findsOneWidget, reason: h);
       }
       // 23 services in the four groups, none lost, none added (Syllabus joined Learning)
-      final services = ['Class diary', 'Syllabus', 'My courses', 'Online quizzes', 'Learning resources', 'Library', 'Datesheet', 'Behaviour & Tarbiyah', 'Student profile', 'Medical', 'Academic documents', 'Home tasks', 'Consent', 'My leaves', 'Parent-teacher meetings', 'Circulars', 'Inbox', 'Feedback', 'Switch user', 'Privacy policy', 'About us', 'Help', 'Logout'];
+      final services = ['Class diary', 'Syllabus', 'My courses', 'Online quizzes', 'Learning resources', 'Library', 'Datesheet', 'Behaviour & Tarbiyah', 'Student profile', 'Medical', 'Academic documents', 'Home tasks', 'Consent', 'My leaves', 'Parent-teacher meetings', 'Circulars', 'Inbox', 'Complaints & feedback', 'Switch user', 'Privacy policy', 'About us', 'Help', 'Logout'];
       expect(services.length, 23);
       var seen = 0;
       for (final s in services) {

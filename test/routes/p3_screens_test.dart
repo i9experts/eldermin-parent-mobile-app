@@ -184,7 +184,7 @@ void main() {
         'Parent-teacher meetings': Routes.ptm,
         'Circulars': Routes.circulars,
         'Inbox': Routes.notifications,
-        'Feedback': Routes.feedback,
+        'Complaints & feedback': Routes.complaints,
         'Privacy policy': Routes.privacyPolicy,
         'About us': Routes.aboutUs,
         'Help': Routes.help,

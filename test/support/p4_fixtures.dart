@@ -224,11 +224,36 @@ List<dynamic> documentRows() => [
       {'name': 'Previous school report', 'type': 'academic', 'status': 'pending', 'uploadedAt': _d(5)},
     ];
 
+List<dynamic> complaintItems() => [
+      {'id': 'c1', 'caseNumber': 'CASE-2026-0001', 'title': 'Bus arrives late', 'description': 'Every Monday.', 'status': 'open', 'caseGroup': 'Transport', 'caseType': 'Bus delay', 'priority': 'medium', 'studentId': 's1', 'studentName': 'Ayesha Khan', 'createdAt': '2026-10-20T08:00:00Z', 'dueBy': '2026-10-30T08:00:00Z', 'closedAt': null, 'resolution': null, 'resolutionNotes': null},
+      {'id': 'c2', 'caseNumber': 'CASE-2026-0002', 'title': 'Canteen prices', 'description': 'Prices rose twice.', 'status': 'in_process', 'caseGroup': 'Facilities', 'caseType': 'Canteen', 'priority': 'medium', 'studentId': null, 'studentName': null, 'createdAt': '2026-10-10T08:00:00Z', 'dueBy': '2026-10-15T08:00:00Z', 'closedAt': null, 'resolution': null, 'resolutionNotes': null},
+      {'id': 'c3', 'caseNumber': 'CASE-2026-0003', 'title': 'Wrong fee voucher', 'description': 'Amount was off.', 'status': 'closed', 'caseGroup': 'Finance', 'caseType': 'Fee query', 'priority': 'medium', 'studentId': 's1', 'studentName': 'Ayesha Khan', 'createdAt': '2026-09-01T08:00:00Z', 'dueBy': '2026-09-08T08:00:00Z', 'closedAt': '2026-09-05T08:00:00Z', 'resolution': 'Voucher corrected.', 'resolutionNotes': 'Voucher corrected.'},
+    ];
+
+Map<String, dynamic> complaintsPage() => {'items': complaintItems(), 'page': 1, 'limit': 20, 'total': 3, 'hasMore': false};
+
+List<dynamic> complaintCategories() => [
+      {'_id': 'k1', 'caseGroup': 'Facilities', 'name': 'Canteen', 'description': 'Food and prices'},
+      {'_id': 'k2', 'caseGroup': 'Transport', 'name': 'Bus delay', 'description': null},
+    ];
+
+List<dynamic> messageableTeachers() => [
+      {'teacherId': 't1', 'teacherName': 'Mona Class', 'subjects': <String>[], 'isClassTeacher': true},
+      {'teacherId': 't2', 'teacherName': 'Zara Khan', 'subjects': ['Maths', 'Science'], 'isClassTeacher': false},
+    ];
+
 /// The fake API for the P4 screens (falls back to the P3 answers).
 FutureOr<dynamic> Function(String, String) p4Api({Completer<dynamic>? hold, bool empty = false}) {
   final base = p3Api(hold: hold, empty: empty);
   return (method, url) {
     if (hold != null || empty) return base(method, url);
+    if (url == ApiConstants.myComplaints) return complaintsPage();
+    if (url == ApiConstants.complaintCaseTypes) return complaintCategories();
+    if (url.startsWith('${ApiConstants.myComplaints}/')) {
+      final id = url.split('/').last;
+      return complaintItems().firstWhere((c) => c['id'] == id, orElse: () => complaintItems()[1]);
+    }
+    if (url.endsWith('/messageable-teachers')) return messageableTeachers();
     if (url.endsWith('/class-diary')) return diaryRows();
     if (url.endsWith('/syllabus')) return syllabusRows();
     if (url.endsWith('/courses')) return courseRows();
