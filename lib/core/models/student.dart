@@ -1,3 +1,5 @@
+import '../utils/grade_label.dart';
+
 class Student {
   final String id;
   final String firstName;
@@ -25,6 +27,8 @@ class Student {
     final l = lastName.isNotEmpty ? lastName[0] : '';
     return '$f$l'.toUpperCase();
   }
+  /// "Grade 5 - A" for display; never doubles the word when the stored grade already starts with it.
+  String get gradeLabel => withGradePrefix(gradeSection);
   String get gradeSection => currentSection != null && currentSection!.isNotEmpty ? '$currentGrade - $currentSection' : currentGrade;
 
   factory Student.fromJson(Map<String, dynamic> json) => Student(

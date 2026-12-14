@@ -76,7 +76,7 @@ class _StudentTile extends StatelessWidget {
         key: Key('student_${student.id}'),
         leading: EmAvatar(initials: student.initials.isEmpty ? '—' : student.initials, imageUrl: student.photoUrl, size: 48),
         title: student.fullName,
-        subtitle: 'Grade ${student.gradeSection}',
+        subtitle: student.gradeLabel,
         trailing: const Icon(Icons.chevron_right_rounded, color: EmColors.textSecondary),
         onTap: onTap,
       ),
