@@ -42,7 +42,7 @@ List<dynamic> leaveRows() => [
 Map<String, dynamic> profileBody() => {
       'firstName': 'FirstSent',
       'lastName': 'LastSent',
-      'currentGrade': 'GradeSent',
+      'currentGrade': 'Grade GradeSent',
       'currentSection': 'SecSent',
       'currentRollNumber': 'RollSent',
       'status': 'active',
