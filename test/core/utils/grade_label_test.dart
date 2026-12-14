@@ -22,8 +22,11 @@ void main() {
       expect(withGradePrefix('   '), '');
       expect(withGradePrefix(null), '');
     });
-    test('a word that merely starts with "grade" still gets the prefix', () {
-      expect(withGradePrefix('Gradient 3'), 'Grade Gradient 3');
+    test('Early Years and other worded classes are left alone', () {
+      for (final v in ['Nursery', 'Pre-Nursery', 'KG - A', 'KG-1', 'Playgroup', 'Prep', 'Gradient 3', 'Class 5', 'V', 'One']) {
+        expect(withGradePrefix(v), v);
+      }
+      expect(withGradePrefix('  Nursery - A '), 'Nursery - A');
     });
   });
 
@@ -33,6 +36,11 @@ void main() {
     test('both stored formats render the same', () {
       expect(s('5', 'A').gradeLabel, 'Grade 5 - A');
       expect(s('Grade 5', 'A').gradeLabel, 'Grade 5 - A');
+    });
+    test('Early Years children show their own class name', () {
+      expect(s('Nursery', 'A').gradeLabel, 'Nursery - A');
+      expect(s('KG-1', 'B').gradeLabel, 'KG-1 - B');
+      expect(s('Playgroup').gradeLabel, 'Playgroup');
     });
     test('no section, and no grade', () {
       expect(s('Grade 7').gradeLabel, 'Grade 7');
