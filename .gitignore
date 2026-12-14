@@ -46,3 +46,6 @@ app.*.map.json
 
 # golden failure artefacts (flutter test writes these on a mismatch)
 test/design/failures/
+
+# Release artifacts (aab/ipa) built locally
+/release/
