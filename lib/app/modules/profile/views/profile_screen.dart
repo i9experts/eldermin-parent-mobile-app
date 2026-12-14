@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart' show TagStyle;
 import '../../../../core/widgets/app_widgets.dart';
 import '../../../../core/widgets/form_widgets.dart';
 import '../../../../core/widgets/shimmer_widgets.dart';
+import '../../../../core/utils/grade_label.dart';
 import '../controllers/profile_controller.dart';
 
 /// Student profile (read-only). Teacher pattern: `design-kit-v1` `profile_screen.dart:34-49` (a list of header, details cards and
@@ -79,7 +80,7 @@ class ProfileScreen extends GetView<ProfileController> {
                     const SizedBox(height: EmSpacing.s4),
                     Text(
                       [
-                        if (grade.isNotEmpty) 'Grade $grade',
+                        if (grade.isNotEmpty) withGradePrefix(grade),
                         if (section != null && section.isNotEmpty) 'Section $section',
                         if (roll != null && roll.isNotEmpty) 'Roll $roll',
                       ].join(' • '),

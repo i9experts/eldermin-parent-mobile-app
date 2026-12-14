@@ -47,7 +47,7 @@ class HomeShell extends StatelessWidget {
                 return EmGreetingHeader(
                   key: const Key('shell_header'),
                   // the muted line is the child's grade (as under the name before); the time-of-day greeting is on the Home tab
-                  greeting: student == null ? 'Choose a child' : 'Grade ${student.gradeSection}',
+                  greeting: student == null ? 'Choose a child' : student.gradeLabel,
                   name: student?.fullName ?? 'Select child',
                   avatar: _ChildAvatar(initials: student?.initials ?? '--', imageUrl: student?.photoUrl),
                   // the child switcher: same destination as before

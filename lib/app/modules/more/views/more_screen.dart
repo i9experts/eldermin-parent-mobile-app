@@ -184,14 +184,14 @@ class MoreScreen extends StatelessWidget {
               elevated: true,
               onTap: () => Get.toNamed(Routes.studentSelector),
               padding: const EdgeInsetsDirectional.all(EmSpacing.s16),
-              semanticLabel: 'Switch child, ${student.fullName}, Grade ${student.gradeSection}',
+              semanticLabel: 'Switch child, ${student.fullName}, ${student.gradeLabel}',
               child: Row(children: [
                 EmAvatar(initials: student.initials.isEmpty ? '—' : student.initials, imageUrl: student.photoUrl, size: 56),
                 const SizedBox(width: EmSpacing.s16),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(student.fullName, maxLines: 2, overflow: TextOverflow.ellipsis, style: EmType.heading.copyWith(color: EmColors.ink)),
-                    Text('Grade ${student.gradeSection}', maxLines: 1, overflow: TextOverflow.ellipsis, style: EmType.label.copyWith(color: EmColors.textSecondary, fontWeight: FontWeight.w400)),
+                    Text(student.gradeLabel, maxLines: 1, overflow: TextOverflow.ellipsis, style: EmType.label.copyWith(color: EmColors.textSecondary, fontWeight: FontWeight.w400)),
                     Text('Tap to switch child', style: EmType.caption.copyWith(color: EmColors.primary)),
                   ]),
                 ),
